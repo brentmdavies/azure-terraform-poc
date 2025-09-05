@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Terraform PoC - Demo Site</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            max-width: 600px;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .info-card h3 {
+            margin-top: 0;
+            color: #ffffff;
+        }
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .status {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(46, 204, 113, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(46, 204, 113, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h1>Azure Terraform PoC</h1>
+        <div class="subtitle">Successfully deployed on Azure Kubernetes Service!</div>
+        
+        <div class="status">
+            <h3>Deployment Status: Live</h3>
+            <p>This website is running on Azure AKS with Terraform-managed infrastructure</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🏗️ Infrastructure</h3>
+                <p>Azure Resource Group<br>
+                Virtual Network + Subnets<br>
+                AKS Cluster (2 nodes)</p>
+            </div>
+            <div class="info-card">
+                <h3>🔧 Automation</h3>
+                <p>Terraform IaC<br>
+                GitHub Actions CI/CD<br>
+                Kubernetes Deployment</p>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <span class="tech-badge">Azure</span>
+            <span class="tech-badge">Terraform</span>
+            <span class="tech-badge">Kubernetes</span>
+            <span class="tech-badge">Docker</span>
+            <span class="tech-badge">GitHub Actions</span>
+        </div>
+
+        <div style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.7;">
+            <p>Hostname: <span id="hostname">Loading...</span></p>
+            <p>Timestamp: <span id="timestamp"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Display current timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        // Display hostname if available
+        fetch('/api/info').then(r => r.json()).then(data => {
+            document.getElementById('hostname').textContent = data.hostname || window.location.hostname;
+        }).catch(() => {
+            document.getElementById('hostname').textContent = window.location.hostname;
+        });
+    </script>
+</body>
+</html>
